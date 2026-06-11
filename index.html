@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>BioPulse | Dr. Moaz Official Platform</title>
+    <style>
+        :root { --neon: #00f2ff; --bg: #050505; }
+        body { background: var(--bg); color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; }
+        
+        /* Header Section */
+        header { padding: 40px 20px; text-align: center; border-bottom: 1px solid #222; }
+        .logo { width: 120px; border-radius: 50%; box-shadow: 0 0 20px var(--neon); }
+        h1 { font-size: 2.5rem; margin: 10px 0; color: var(--neon); }
+        
+        /* Grid Layout */
+        .container { max-width: 1200px; margin: 50px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .card { background: #111; border: 1px solid #222; border-radius: 20px; overflow: hidden; transition: 0.5s; position: relative; }
+        .card:hover { border-color: var(--neon); transform: translateY(-10px); }
+        .card img { width: 100%; height: 220px; object-fit: cover; filter: grayscale(0.2); }
+        .card h3 { padding: 15px; text-align: center; }
+        
+        /* Footer & Copyrights */
+        footer { text-align: center; padding: 40px; border-top: 1px solid #222; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://f.top4top.io/p_3814prw7i1.jpg" class="logo">
+    <h1>د. معاذ | BioPulse Academy</h1>
+    <p>المراجعة النهائية لطلاب الصف الثالث الثانوي - منهج 2026</p>
+</header>
+
+<div class="container" id="chapters-grid"></div>
+
+<footer>
+    <p>© 2026 BioPulse. جميع الحقوق محفوظة لدكتور معاذ.</p>
+    <a href="https://wa.me/201208048835" style="color:var(--neon); text-decoration:none;">💬 تواصل معنا عبر الواتساب</a>
+</footer>
+
+<script>
+    const chapters = [
+        { name: "الدعامة والحركة", img: "https://images.unsplash.com/photo-1599447421416-341450edd217?q=80&w=800" },
+        { name: "التنسيق الهرموني", img: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=800" },
+        { name: "التكاثر", img: "https://images.unsplash.com/photo-1585435465945-bef59368c89e?q=80&w=800" },
+        { name: "المناعة", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800" },
+        { name: "DNA", img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1c69?q=80&w=800" },
+        { name: "RNA", img: "https://images.unsplash.com/photo-1587314168485-3236d678e38d?q=80&w=800" }
+    ];
+
+    const grid = document.getElementById('chapters-grid');
+    chapters.forEach(ch => {
+        grid.innerHTML += `
+            <div class="card" onclick="alert('جاري الانتقال لـ ${ch.name}')">
+                <img src="${ch.img}">
+                <h3>${ch.name}</h3>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
